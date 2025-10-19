@@ -118,3 +118,15 @@ services:
       - /appdata/bazarr:/config
       - /data:/data
     restart: unless-stopped
+  overseerr:
+    image: lscr.io/linuxserver/overseerr:latest
+    container_name: overseerr
+    ports:
+      - "5055:5055"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Denver
+    volumes:
+      - /appdata/overseerr:/config
+    restart: unless-stopped
