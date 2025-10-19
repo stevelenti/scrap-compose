@@ -130,3 +130,19 @@ services:
     volumes:
       - /appdata/overseerr:/config
     restart: unless-stopped
+  notifiarr:
+    image: golift/notifiarr
+    container_name: notifiarr
+    hostname: notifiarr # Important for client identification
+    privileged: true # Required for smartctl and/or MegaCli if used
+    environment:
+      - NOTIFIARR_API_KEY=51a8a426-67e0-47ff-b943-8d4d08a4c806 # Replace with your actual API key
+      # - PLEX_TOKEN=YOUR_PLEX_TOKEN # Uncomment and add if using Plex
+      # - PLEX_URL=YOUR_PLEX_URL # Uncomment and add if using Plex
+    volumes:
+      - /appdata/Notifiarr:/config # Mount a persistent volume for configuration
+      - /var/run/utmp:/var/run/utmp:ro # Mount if you want to count users
+      # - /path/to/report/storage:/mnt/storage_name # Mount volumes for storage reporting
+    ports:
+      - 5454:5454
+    restart: unless-stopped
